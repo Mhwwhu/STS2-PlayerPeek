@@ -1,0 +1,17 @@
+{
+  "id": "PlayerPeek",
+  "name": "Player Peek - 队友信息",
+  "author": "you",
+  "description": "联机辅助（纯客户端 UI，不改变任何游戏逻辑）：\n1. 鼠标悬停队友（头像或场上角色）时，弹出其当前手牌预览；\n2. 打开抽牌堆 / 弃牌堆 / 消耗牌堆后，可在顶部切换查看任意队友的牌堆；\n3. 点击左上角队友头像查看状态时，额外显示该队友的金币。\n设置 -> Mod Configuration -> PlayerPeek 中可以单独开关每一项（依赖 BaseLib）。",
+  "version": "1.0.0",
+  "has_pck": false,
+  "has_dll": true,
+  "dependencies": [
+    {
+      "id": "BaseLib",
+      "min_version": "3.0.0"
+    }
+  ],
+  "min_game_version": "0.113.1",
+  "affects_gameplay": false
+}

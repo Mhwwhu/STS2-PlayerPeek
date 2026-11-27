@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    只保留 PlayerPeek 自己的东西；编译设置、游戏路径和程序集引用都在
+    本目录的 Directory.Build.props 里，构建入口是 build/（跨平台）。
+  -->
+  <PropertyGroup>
+    <AssemblyName>PlayerPeek</AssemblyName>
+    <RootNamespace>PlayerPeek</RootNamespace>
+  </PropertyGroup>
+
+  <!-- build/ 与 tools/ 是仓库自带的构建器 / 校验工具，不能编进模组程序集 -->
+  <ItemGroup>
+    <Compile Remove="build/**" />
+    <Compile Remove="tools/**" />
+  </ItemGroup>
+
+</Project>

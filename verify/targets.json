@@ -1,0 +1,105 @@
+{
+  "assembly": "PlayerPeek.dll",
+  "patchesClass": "PlayerPeek.Patches",
+  "types": [
+    "PlayerPeek.PeekConfig",
+    "PlayerPeek.HandPreviewOverlay",
+    "PlayerPeek.PileScreenSwitcher",
+    "PlayerPeek.GoldBadge",
+    "PlayerPeek.TransformTracker",
+    "PlayerPeek.EmptyPileAccess"
+  ],
+  "patches": [
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Multiplayer.NMultiplayerPlayerState",
+      "method": "OnFocus",
+      "patch": "OnTeammatePanelFocus"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Multiplayer.NMultiplayerPlayerState",
+      "method": "OnUnfocus",
+      "patch": "OnHandPreviewExit"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Combat.NCreature",
+      "method": "OnFocus",
+      "patch": "OnCreatureFocus"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Combat.NCreature",
+      "method": "OnUnfocus",
+      "patch": "OnHandPreviewExit"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Screens.NCardPileScreen",
+      "method": "_Ready",
+      "patch": "OnPileScreenReady"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Multiplayer.NMultiplayerPlayerExpandedState",
+      "method": "_Ready",
+      "patch": "OnExpandedStateReady"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Screens.Settings.NSettingsScreen",
+      "method": "_Ready",
+      "patch": "OnSettingsReady"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Models.CardModel",
+      "method": "AfterThisWasTransformedInto",
+      "patch": "OnCardTransformed"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Combat.NCombatCardPile",
+      "method": "OnRelease",
+      "patch": "OnCombatPileRelease",
+      "kind": "prefix"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Combat.NExhaustPileButton",
+      "method": "Initialize",
+      "patch": "OnExhaustPileInitialize"
+    }
+  ],
+  "fields": [
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Multiplayer.NMultiplayerPlayerExpandedState",
+      "field": "_player"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Screens.NCardPileScreen",
+      "field": "_closeHotkeys"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Combat.NCombatCardPile",
+      "field": "_pile"
+    }
+  ],
+  "members": [
+    {
+      "type": "MegaCrit.Sts2.Core.Entities.Cards.CardPile",
+      "member": "Get"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Entities.Players.Player",
+      "member": "get_Gold"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Cards.NCard",
+      "member": "UpdateVisuals"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Screens.NCardPileScreen",
+      "member": "ShowScreen"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Vfx.Cards.NCardExhaustQuickVfx",
+      "member": "Create"
+    },
+    {
+      "type": "MegaCrit.Sts2.Core.Nodes.Vfx.Cards.NCardTransformShineVfx",
+      "member": "Create"
+    }
+  ]
+}
