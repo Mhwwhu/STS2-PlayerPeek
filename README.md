@@ -125,17 +125,22 @@ Release 构建成功后会自动刷新 `dist/PlayerPeek.dll` 与清单副本 —
 ├── PlayerPeek.csproj              # 只写 AssemblyName/RootNamespace
 ├── Directory.Build.props          # 编译设置 + 游戏程序集引用（路径由构建器注入）
 ├── PlayerPeek.json                # 模组清单（affects_gameplay: false，依赖 BaseLib）
-├── ModEntry.cs                    # [ModInitializer] 入口
-├── Patches.cs                     # 10 个 Harmony 补丁（逐个安装 + 容错）
-├── HandPreviewOverlay.cs          # 队友手牌浮层（实时 diff + 原版特效）
-├── TransformTracker.cs            # 变牌的确定性 (原卡 → 新卡) 记录
-├── PileScreenSwitcher.cs          # 牌堆界面视角切换条
-├── EmptyPileAccess.cs             # 空牌堆可打开 + 消耗堆按钮常驻
-├── GoldBadge.cs                   # 队友详情页金币
-├── PeekConfig.cs                  # BaseLib 设置项
-├── FeatureFlags.cs                # 开关的实际存储（BaseLib 缺失时的默认值）
-├── ConfigBootstrap.cs             # 惰性注册配置，容忍 BaseLib 加载顺序/缺失
-├── PlayerUtil.cs / UiKit.cs
+├── ModEntry.cs                    # [ModInitializer] 入口（组合根）
+├── Patches/
+│   └── Patches.cs                 # 10 个 Harmony 补丁（逐个安装 + 容错）
+├── Features/                      # 每个功能一块，互不依赖
+│   ├── HandPreviewOverlay.cs      # 队友手牌浮层（实时 diff + 原版特效）
+│   ├── TransformTracker.cs        # 变牌的确定性 (原卡 → 新卡) 记录
+│   ├── PileScreenSwitcher.cs      # 牌堆界面视角切换条
+│   ├── EmptyPileAccess.cs         # 空牌堆可打开 + 消耗堆按钮常驻
+│   └── GoldBadge.cs               # 队友详情页金币
+├── Config/
+│   ├── PeekConfig.cs              # BaseLib 设置项
+│   ├── FeatureFlags.cs            # 开关的实际存储（BaseLib 缺失时的默认值）
+│   └── ConfigBootstrap.cs         # 惰性注册配置，容忍 BaseLib 加载顺序/缺失
+├── Common/
+│   ├── PlayerUtil.cs              # 玩家/牌堆等只读工具
+│   └── UiKit.cs                   # 控件构造与动画小工具
 ├── build/                         # 跨平台构建器（探测游戏目录 → 编译 → 部署）
 ├── build.sh / build.ps1 / build.cmd   # 薄壳入口
 ├── dist/                          # 发布用二进制（<Mod>.dll + 清单副本），随仓库提交
