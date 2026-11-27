@@ -32,7 +32,8 @@
 
 1. **完全退出游戏**（运行中的进程会锁住已加载的 DLL）。
 2. 先装好 BaseLib（Steam 创意工坊订阅即可）。
-3. 准备两个文件：`PlayerPeek.dll` 与 `PlayerPeek.json`（清单）。自己构建的话在 `bin/Release/` 下。
+3. 取两个文件：`dist/PlayerPeek.dll` 与 `dist/PlayerPeek.json`（清单）。
+   仓库里已经放了发布用的二进制，每次 Release 构建会自动刷新；也可以按下面的「从源码构建」自己生成。
 4. 在游戏根目录下建 `mods/PlayerPeek/`，把两个文件放进去：
 
    ```
@@ -68,6 +69,10 @@ dotnet run --project build --  # 任意平台直接调用
 bash build.sh --game "D:/Steam/steamapps/common/Slay the Spire 2"
 STS2_GAME_DIR="/path/to/Slay the Spire 2" bash build.sh
 ```
+
+Release 构建成功后会自动刷新 `dist/PlayerPeek.dll` 与清单副本 —— 那是给人直接下载安装的发布二进制，
+发版时连同 `dist/` 一起提交（托管程序集与平台无关，一份就能在 Windows / Linux / macOS 上用）。
+`bin/`、`obj/` 等中间产物不入库；编译需要本机的游戏程序集（`data_sts2_*/sts2.dll` 等），这些 DLL 不随仓库分发。
 
 ## 卸载
 
@@ -133,6 +138,7 @@ STS2_GAME_DIR="/path/to/Slay the Spire 2" bash build.sh
 ├── PlayerUtil.cs / UiKit.cs
 ├── build/                         # 跨平台构建器（探测游戏目录 → 编译 → 部署）
 ├── build.sh / build.ps1 / build.cmd   # 薄壳入口
+├── dist/                          # 发布用二进制（<Mod>.dll + 清单副本），随仓库提交
 ├── tools/Verify/                  # 静态校验：补丁目标 / 字段 / 成员是否还在
 ├── verify/targets.json            # 给 tools/Verify 的目标清单
 └── README.md
